@@ -1,0 +1,39 @@
+{
+  "favorites": [
+    {
+      "pokemonId": 4,
+      "name": "charmander",
+      "nickname": "charmander",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png",
+      "types": [
+        "fire"
+      ],
+      "addedAt": "2026-02-24T08:50:41.539Z",
+      "id": 3
+    },
+    {
+      "pokemonId": 13,
+      "name": "weedle",
+      "nickname": "weedle",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "addedAt": "2026-02-27T08:13:31.146Z",
+      "id": 7
+    },
+    {
+      "pokemonId": 3,
+      "name": "venusaur",
+      "nickname": "venusaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "addedAt": "2026-02-27T08:14:25.064Z",
+      "id": 8
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+.toastContainer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 400px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background: var(--card-bg);
+  border: 1px solid;
+  box-shadow: 0 4px 12px var(--shadow);
+  pointer-events: all;
+  animation: slideIn 0.3s ease-out;
+  min-width: 300px;
+}
+
+.toastContent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.message {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.closeButton:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+/* Toast Types */
+.success {
+  border-color: var(--success-bg);
+}
+
+.success .icon {
+  color: var(--success-bg);
+}
+
+.error {
+  border-color: var(--danger-bg);
+}
+
+.error .icon {
+  color: var(--danger-bg);
+}
+
+.info {
+  border-color: var(--info-bg);
+}
+
+.info .icon {
+  color: var(--info-bg);
+}
+
+.warning {
+  border-color: var(--warning-bg);
+}
+
+.warning .icon {
+  color: var(--warning-bg);
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toastContainer {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
+  }
+
+  .toast {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .message {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .toastContainer {
+    top: 0.5rem;
+    right: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .toast {
+    padding: 0.875rem 1rem;
+  }
+}
