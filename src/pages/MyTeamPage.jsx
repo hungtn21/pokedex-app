@@ -1,10 +1,19 @@
 import { useNavigate } from "react-router-dom";
-import { useTeam } from "../contexts/TeamContext";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchTeam, removeFromTeam } from "../store/slices/teamSlice";
+import { useToast } from "../contexts/ToastContext";
 import styles from "./MyTeamPage.module.css";
 
 export default function MyTeamPage() {
   const navigate = useNavigate();
-  const { team, loading, removeFromTeam } = useTeam();
+  const dispatch = useDispatch();
+  const { team, loading } = useSelector((state) => state.team);
+  const toast = useToast();
+
+  useEffect(() => {
+    dispatch(fetchTeam());
+  }, [dispatch]);
 
   const handleEditClick = (id) => {
     navigate(`/edit-team/${id}`);
@@ -12,7 +21,12 @@ export default function MyTeamPage() {
 
   const handleDelete = async (id) => {
     if (confirm("Bạn có chắc muốn xóa Pokemon này khỏi đội?")) {
-      await removeFromTeam(id);
+      const result = await dispatch(removeFromTeam(id));
+      if (removeFromTeam.fulfilled.match(result)) {
+        toast.success(`Đã xóa ${result.payload.pokemonName} khỏi đội!`);
+      } else {
+        toast.error("Không thể xóa Pokemon khỏi đội");
+      }
     }
   };
 

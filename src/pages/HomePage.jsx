@@ -1,50 +1,34 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchPokemons,
+  setSearchTerm,
+  setFilterType,
+  selectFilteredPokemons,
+} from "../store/slices/pokemonSlice";
 import PokemonCard from "../components/PokemonCard";
 import SearchFilter from "../components/SearchFilter";
 import styles from "../App.module.css";
 
 export default function HomePage() {
-  const [pokemons, setPokemons] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterType, setFilterType] = useState("");
+  const dispatch = useDispatch();
+  const filteredPokemons = useSelector(selectFilteredPokemons);
+  const { loading, error } = useSelector((state) => state.pokemon);
 
   useEffect(() => {
-    fetchPokemons();
-  }, []);
+    dispatch(fetchPokemons({ limit: 20, offset: 0 }));
+  }, [dispatch]);
 
-  const fetchPokemons = async () => {
-    try {
-      setLoading(true);
-      setError(null);
+  const handleRetry = () => {
+    dispatch(fetchPokemons({ limit: 20, offset: 0 }));
+  };
 
-      const response = await fetch(
-        "https://pokeapi.co/api/v2/pokemon?limit=20&offset=0",
-      );
-      const data = await response.json();
+  const handleSearch = (term) => {
+    dispatch(setSearchTerm(term));
+  };
 
-      const pokemonDetails = await Promise.all(
-        data.results.map(async (pokemon) => {
-          const url = "https://pokeapi.co/api/v2/pokemon/" + pokemon.name;
-          const detailResponse = await fetch(url);
-          const detail = await detailResponse.json();
-          return {
-            id: detail.id,
-            name: detail.name,
-            image: detail.sprites.front_default,
-            types: detail.types.map((item) => item.type.name),
-          };
-        }),
-      );
-
-      setPokemons(pokemonDetails);
-      setLoading(false);
-    } catch (err) {
-      setError("Failed to load Pokemon. Please try again later.");
-      console.error("Error fetching Pokemon:", err);
-      setLoading(false);
-    }
+  const handleFilterType = (type) => {
+    dispatch(setFilterType(type));
   };
 
   if (loading) {
@@ -60,25 +44,16 @@ export default function HomePage() {
     return (
       <div className={styles.error}>
         <p>{error}</p>
-        <button onClick={fetchPokemons} className={styles.retryButton}>
+        <button onClick={handleRetry} className={styles.retryButton}>
           Try Again
         </button>
       </div>
     );
   }
 
-  const filteredPokemons = pokemons.filter((pokemon) => {
-    const matchesSearch = pokemon.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
-    const matchesType =
-      !filterType || pokemon.types.includes(filterType.toLowerCase());
-    return matchesSearch && matchesType;
-  });
-
   return (
     <div>
-      <SearchFilter onSearch={setSearchTerm} onFilterType={setFilterType} />
+      <SearchFilter onSearch={handleSearch} onFilterType={handleFilterType} />
 
       {filteredPokemons.length > 0 ? (
         <>

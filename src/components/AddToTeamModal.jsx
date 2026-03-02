@@ -1,19 +1,25 @@
 import { useState } from "react";
-import { useTeam } from "../contexts/TeamContext";
+import { useDispatch } from "react-redux";
+import { addToTeam } from "../store/slices/teamSlice";
+import { useToast } from "../contexts/ToastContext";
 import styles from "./AddToTeamModal.module.css";
 
 function AddToTeamModal({ pokemon, isOpen, onClose }) {
   const [nickname, setNickname] = useState("");
-  const { addToTeam } = useTeam();
+  const dispatch = useDispatch();
+  const toast = useToast();
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = await addToTeam(pokemon, nickname);
-    if (success) {
+    const result = await dispatch(addToTeam({ pokemon, nickname }));
+    if (addToTeam.fulfilled.match(result)) {
+      toast.success(`Đã thêm ${nickname || pokemon.name} vào đội!`);
       setNickname("");
       onClose();
+    } else {
+      toast.warning(result.payload || "Không thể thêm Pokemon vào đội");
     }
   };
 

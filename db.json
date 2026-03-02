@@ -1,6 +1,18 @@
 {
   "favorites": [
     {
+      "pokemonId": 1,
+      "name": "bulbasaur",
+      "nickname": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "addedAt": "2026-02-27T09:02:25.508Z",
+      "id": 9
+    },
+    {
       "pokemonId": 4,
       "name": "charmander",
       "nickname": "charmander",
@@ -8,20 +20,32 @@
       "types": [
         "fire"
       ],
-      "addedAt": "2026-02-24T08:50:41.539Z",
-      "id": 3
+      "addedAt": "2026-02-27T09:02:32.569Z",
+      "id": 10
     },
     {
-      "pokemonId": 13,
-      "name": "weedle",
-      "nickname": "weedle",
-      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
+      "pokemonId": 17,
+      "name": "pidgeotto",
+      "nickname": "pidgeotto",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/17.png",
       "types": [
-        "bug",
+        "normal",
+        "flying"
+      ],
+      "addedAt": "2026-02-27T09:02:40.993Z",
+      "id": 11
+    },
+    {
+      "pokemonId": 1,
+      "name": "bulbasaur",
+      "nickname": "bulbasaur",
+      "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+      "types": [
+        "grass",
         "poison"
       ],
-      "addedAt": "2026-02-27T08:13:31.146Z",
-      "id": 7
+      "addedAt": "2026-02-27T09:03:17.081Z",
+      "id": 12
     },
     {
       "pokemonId": 3,
@@ -32,8 +56,8 @@
         "grass",
         "poison"
       ],
-      "addedAt": "2026-02-27T08:14:25.064Z",
-      "id": 8
+      "addedAt": "2026-03-02T07:53:01.802Z",
+      "id": 13
     }
   ]
 }

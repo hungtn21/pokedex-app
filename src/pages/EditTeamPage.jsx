@@ -1,14 +1,24 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useTeam } from "../contexts/TeamContext";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchTeam, updateNickname } from "../store/slices/teamSlice";
+import { useToast } from "../contexts/ToastContext";
 import styles from "./EditTeamPage.module.css";
 
 export default function EditTeamPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { team, loading, updateNickname } = useTeam();
+  const dispatch = useDispatch();
+  const { team, loading } = useSelector((state) => state.team);
   const [pokemon, setPokemon] = useState(null);
   const [nickname, setNickname] = useState("");
+  const toast = useToast();
+
+  useEffect(() => {
+    if (team.length === 0) {
+      dispatch(fetchTeam());
+    }
+  }, [dispatch, team.length]);
 
   useEffect(() => {
     if (!loading && team.length > 0) {
@@ -30,11 +40,14 @@ export default function EditTeamPage() {
       return;
     }
 
-    const success = await updateNickname(parseInt(id), nickname.trim());
-    if (success) {
+    const result = await dispatch(
+      updateNickname({ id: parseInt(id), newNickname: nickname.trim() }),
+    );
+    if (updateNickname.fulfilled.match(result)) {
+      toast.success("Đã cập nhật nickname thành công!");
       navigate("/my-team");
     } else {
-      alert("Không thể cập nhật nickname");
+      toast.error("Không thể cập nhật nickname");
     }
   };
 

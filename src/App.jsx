@@ -1,4 +1,7 @@
 import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { fetchTeam } from "./store/slices/teamSlice";
 import "./App.css";
 import styles from "./App.module.css";
 import Header from "./components/Header";
@@ -10,11 +13,16 @@ import PokemonDetailPage from "./pages/PokemonDetailPage";
 import AboutPage from "./pages/AboutPage";
 import MyTeamPage from "./pages/MyTeamPage";
 import EditTeamPage from "./pages/EditTeamPage";
-import { TeamProvider } from "./contexts/TeamContext";
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchTeam());
+  }, [dispatch]);
+
   return (
-    <TeamProvider>
+    <>
       <Header title="Pokédex" />
       <Navigation />
       <div className={styles.container}>
@@ -28,7 +36,7 @@ function App() {
       </div>
       <ThemeToggle />
       <ToastContainer />
-    </TeamProvider>
+    </>
   );
 }
 

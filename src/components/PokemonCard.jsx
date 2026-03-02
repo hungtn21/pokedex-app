@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { useTeam } from "../contexts/TeamContext";
+import { useSelector } from "react-redux";
+import { selectIsInTeam } from "../store/slices/teamSlice";
 import AddToTeamModal from "./AddToTeamModal";
 import styles from "./PokemonCard.module.css";
 
 export default function PokemonCard({ pokemonId, name, image, types }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { isInTeam } = useTeam();
-  const alreadyInTeam = isInTeam(pokemonId);
+  const alreadyInTeam = useSelector(selectIsInTeam(pokemonId));
 
   const handleAddClick = (e) => {
     e.preventDefault();

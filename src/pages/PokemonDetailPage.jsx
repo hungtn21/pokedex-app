@@ -1,47 +1,32 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { useTeam } from "../contexts/TeamContext";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchPokemonByName,
+  clearSelectedPokemon,
+} from "../store/slices/pokemonSlice";
+import { selectIsInTeam } from "../store/slices/teamSlice";
 import AddToTeamModal from "../components/AddToTeamModal";
 import styles from "./PokemonDetailPage.module.css";
 
 export default function PokemonDetailPage() {
   const { name } = useParams();
-  const [pokemon, setPokemon] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+  const {
+    selectedPokemon: pokemon,
+    loading,
+    error,
+  } = useSelector((state) => state.pokemon);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { isInTeam } = useTeam();
 
   useEffect(() => {
-    fetchPokemonDetail();
-  }, [name]);
+    dispatch(fetchPokemonByName(name));
+    return () => {
+      dispatch(clearSelectedPokemon());
+    };
+  }, [name, dispatch]);
 
-  const fetchPokemonDetail = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
-      if (!response.ok) throw new Error("Pokemon not found");
-
-      const data = await response.json();
-      setPokemon({
-        id: data.id,
-        name: data.name,
-        image: data.sprites.front_default,
-        types: data.types.map((item) => item.type.name),
-        stats: data.stats,
-        abilities: data.abilities,
-        height: data.height,
-        weight: data.weight,
-      });
-      setLoading(false);
-    } catch (err) {
-      setError("Không thể tải thông tin Pokemon");
-      console.error("Error fetching Pokemon detail:", err);
-      setLoading(false);
-    }
-  };
+  const alreadyInTeam = useSelector(selectIsInTeam(pokemon?.id));
 
   if (loading) {
     return <div className={styles.loading}>Đang tải...</div>;
@@ -54,8 +39,6 @@ export default function PokemonDetailPage() {
   if (!pokemon) {
     return <div className={styles.error}>Pokemon không tồn tại</div>;
   }
-
-  const alreadyInTeam = isInTeam(pokemon.id);
 
   const modalPokemon = {
     id: pokemon.id,
@@ -94,7 +77,7 @@ export default function PokemonDetailPage() {
           <div className={styles.abilities}>
             {pokemon.abilities.map((ability, index) => (
               <span key={index} className={styles.ability}>
-                {ability.ability.name}
+                {ability}
               </span>
             ))}
           </div>
@@ -105,13 +88,13 @@ export default function PokemonDetailPage() {
           <div className={styles.stats}>
             {pokemon.stats.map((stat, index) => (
               <div key={index} className={styles.stat}>
-                <span className={styles.statName}>{stat.stat.name}</span>
+                <span className={styles.statName}>{stat.name}</span>
                 <div className={styles.statBar}>
                   <div
                     className={styles.statValue}
-                    style={{ width: `${(stat.base_stat / 255) * 100}%` }}
+                    style={{ width: `${(stat.value / 255) * 100}%` }}
                   >
-                    {stat.base_stat}
+                    {stat.value}
                   </div>
                 </div>
               </div>

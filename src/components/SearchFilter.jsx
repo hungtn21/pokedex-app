@@ -5,7 +5,6 @@ export default function SearchFilter({ onSearch, onFilterType }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedType, setSelectedType] = useState("");
 
-  // Danh sách các type phổ biến
   const pokemonTypes = [
     "normal",
     "fire",
